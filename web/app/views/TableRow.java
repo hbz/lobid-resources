@@ -103,10 +103,9 @@ public enum TableRow {
 			String[] refAndLabel = refAndLabel(property, val, labels);
 			String url = refAndLabel[0];
 			String label = refAndLabel[1];
-			String resources = "/resources";
-			return String.format("<a title='%s' href='%s'>%s</a>", url,
-					url.contains(resources) ? url.substring(url.indexOf(resources)) : url,
-					label);
+			String href = url.replaceFirst(
+					"^(?i:https?://lobid\\.org)(?=/resources(?:/|[?#]|$))", "");
+			return String.format("<a title='%s' href='%s'>%s</a>", url, href, label);
 		}
 
 	};
